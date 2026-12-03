@@ -2,7 +2,17 @@
 
 **Kostenloser Download für Windows — 64-Bit**
 
-**[➜ THoPoH FTP-Magic 1.0.4 herunterladen — ZIP für Windows 64 Bit](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.4/THoPoH_FTP-Magic_v1.0.4_win64.zip)**
+**[➜ THoPoH FTP-Magic 1.0.5 herunterladen — ZIP für Windows 64 Bit](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.5/THoPoH_FTP-Magic_v1.0.5_win64.zip)**
+
+> **Fassung 1.0.5 — Sofort-Aktualisierung am 03.12.2026:** In 1.0.4 konnten
+> **überschriebene** Dateien auf dem Server unbrauchbar werden. Wer eine
+> vorhandene Datei durch eine größere ersetzte, bekam eine Mischdatei aus altem
+> Anfang und neuem Rest — mit richtiger Dateigröße und deshalb im
+> Dateimanager unauffällig, inhaltlich aber kaputt. Neu hochgeladene Dateien
+> waren nie betroffen. Jetzt wird beim Ersetzen **immer vollständig neu
+> geschrieben**, und FTP, SFTP und SCP prüfen danach die Größe auf dem Server.
+> **Wer mit 1.0.4 Dateien ersetzt hat, sollte sie aus einer Sicherung
+> zurückholen.**
 
 Ein professioneller Zwei-Panel-Dateimanager! Endlich "WEB.DE, GMX, S3, SFTP und FTP
 in einem einzigen, ultraschnellen Zwei-Panel-Manager – ohne Abo und ohne Installation.“
@@ -59,10 +69,10 @@ Verzeichnissen, freien Trennern und eigener Reihenfolge.
 
 ## Download
 
-**[➜ THoPoH FTP-Magic 1.0.4 herunterladen — ZIP für Windows 64 Bit](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.4/THoPoH_FTP-Magic_v1.0.4_win64.zip)**
+**[➜ THoPoH FTP-Magic 1.0.5 herunterladen — ZIP für Windows 64 Bit](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.5/THoPoH_FTP-Magic_v1.0.5_win64.zip)**
 
 Prüfsumme zur Kontrolle:
-[SHA256SUMS.txt](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.4/SHA256SUMS.txt) —
+[SHA256SUMS.txt](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.5/SHA256SUMS.txt) —
 frühere und künftige Fassungen: **[alle Releases](../../releases/latest)**.
 ZIP entpacken, `ftpbrowser.exe` starten — keine Installation, kein Eintrag im
 Benutzerprofil.
