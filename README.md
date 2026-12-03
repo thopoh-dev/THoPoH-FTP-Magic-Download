@@ -9,8 +9,8 @@
 > vorhandene Datei durch eine größere ersetzte, bekam eine Mischdatei aus altem
 > Anfang und neuem Rest — mit richtiger Dateigröße und deshalb im
 > Dateimanager unauffällig, inhaltlich aber kaputt. Betroffen waren deshalb vor allem **bearbeitete Textdateien (PHP, HTML,
-> CSS), die beim Ersetzen gr��er wurden**; Dateien, die kleiner oder gleich
-> gro� blieben, und neu hochgeladene Dateien waren nie betroffen. Jetzt wird beim Ersetzen **immer vollständig neu
+> CSS), die beim Ersetzen größer wurden**; Dateien, die kleiner oder gleich
+> groß blieben, und neu hochgeladene Dateien waren nie betroffen. Jetzt wird beim Ersetzen **immer vollständig neu
 > geschrieben**, und FTP, SFTP und SCP prüfen danach die Größe auf dem Server.
 > **Wer mit 1.0.4 Dateien ersetzt hat, sollte sie aus einer Sicherung
 > zurückholen.**
@@ -188,6 +188,48 @@ Der Preis ist bewusst niedrig gehalten: Es ist kein großer Kopierschutz,
 sondern eine Anerkennung für die Arbeit — eher ein Kaffee als eine Hürde.
 
 ## Änderungen
+
+### 1.0.5 — 03.12.2026
+
+**Behoben**
+
+- **Beim ├£berschreiben wurden Dateien zerst├Ârt (FTP, SFTP, SCP, WebDAV).** Das Programm setzte den Upload an der Gr├Â├ƒe der vorhandenen Zieldatei fort, ohne die Datei vorher zu k├╝rzen. Eine gr├Â├ƒere neue Fassung ergab dadurch eine Mischdatei; bei gleicher Gr├Â├ƒe wurde der Upload bei FTP und SCP sogar ganz ├╝bersprungen, die alte Fassung blieb liegen. Jetzt wird beim Ersetzen **immer vollst├ñndig neu geschrieben**. FTP, SFTP und SCP lesen danach die Gr├Â├ƒe auf dem Server: weicht sie ab, wird die Datei **gel├Âscht** und ein Fehler gemeldet, statt eine stille Mischdatei liegenzulassen.
+  Gemessen an einem echten SFTP-Server: f├╝nf F├ñlle ÔÇö neu, gr├Â├ƒer, kleiner, gleich gro├ƒ mit anderem Inhalt, wieder gr├Â├ƒer ÔÇö alle f├╝nf Byte f├╝r Byte gleich. Gegentest mit dem alten Stand: **20 000 fremde Bytes** in der Zieldatei, bei richtiger Gesamtgr├Â├ƒe.
+
+**Neu**
+
+- **Kapitel 20 ÔÇ×Datensicherung, Gew├ñhrleistung und Haftung"** im Handbuch: was das Programm von sich aus nie tut, was es nur nach Ihrer Best├ñtigung tut ÔÇö und wo **Sie** die Wahl haben (├£berschreiben, Smart-Converter, Umbenennen bei S3, L├Âschen). Download und Smart-Transfer lassen die Originale unangetastet.
+- **Hinweis oben im Handbuch:** eine eigene Sicherung bleibt durch nichts zu ersetzen. Vor dem ersten gr├Â├ƒeren Lauf bitte die Daten sichern, die Ihnen wichtig sind.
+
+**Wichtig, wenn Sie 1.0.4 benutzt haben**
+
+Bitte pr├╝fen Sie Dateien, die Sie mit 1.0.4 **ersetzt** haben, und holen Sie sie aus einer Sicherung zur├╝ck. Neu hochgeladene Dateien sind nicht betroffen. Ein reiner Gr├Â├ƒenvergleich erkennt den Schaden nicht ÔÇö die Datei kann die richtige Gr├Â├ƒe haben und trotzdem aus altem Anfang und neuem Rest gemischt sein.
+
+### 1.0.4 — 20.11.2026
+
+**Das Wichtigste vorweg:** Diese Fassung bringt **Cloud-Speicher (S3) im selben Fenster** ÔÇö Backblaze B2, AWS S3, MinIO, Wasabi und Hetzner, mit gepr├╝ftem Zertifikat und derselben Warteschlange wie FTP. Dazu den **Ordnervergleich** (die ganze Liste gegen den Server stellen), den **Smart-Converter** ohne doppelte Last, die **Kommandozeile** `ftpbrowser-cli.exe` im selben Paket, verschl├╝sselte Zugangsdaten (Windows DPAPI) ÔÇö und einen deutlich schnelleren WebDAV-Weg: gro├ƒe Downloads laufen jetzt ohne Wartezeit am Ende durch.
+
+**Neu**
+
+- **Cloud-Speicher S3 ÔÇö Backblaze B2, AWS S3, MinIO, Wasabi, Hetzner.** Ordnerliste, Hoch- und Herunterladen, L├Âschen, Warteschlange, Smart-Transfer ÔÇö wie bei einem Server. Im Servermanager unter Protokoll **S3 (Cloud-Speicher)** mit Host (Endpunkt), Bucket, Region, Access Key und Secret Key. Rechte und Besitzer gibt es bei S3 nicht; dort erscheint eine klare Meldung. **Umbenennen** funktioniert (serverseitig kopieren, Quelle l├Âschen). Die Verbindung l├ñuft immer ├╝ber HTTPS. Anleitung: Abschnitt 14.5.
+- **Ordnervergleich.** Stellt die **ganze Liste** gegen die Serverliste: nur lokal, nur auf dem Server, Gr├Â├ƒe oder Datum anders, Ordner gegen Datei, abweichende Schreibweise (`Bild.JPG` gegen `bild.jpg`). Es wird nichts geschrieben und nichts ├╝bertragen. Abschnitt 13.11.
+- **Smart-Converter schickt nur noch die optimierte Fassung hoch.** Bisher wurde gewandelt und das Original **zus├ñtzlich** ├╝bertragen ÔÇö die beworbene Ersparnis war damit eine Mehrlast. Jetzt **ersetzt** die optimierte Fassung den Upload-Eintrag; das Original bleibt auf dem Rechner. Wer den alten Weg braucht, setzt den neuen Haken **Originale zus├ñtzlich mitschicken** (Standard: aus). Abschnitt 13.8.
+- **Kommandozeile `ftpbrowser-cli.exe`.** Dasselbe Programm ohne Fenster ÔÇö f├╝r Skripte und die Windows-Aufgabenplanung: hochladen, herunterladen, l├Âschen, abgleichen (`-sync`), mit Exitcodes als festem Vertrag. Beide Programme liegen in **einem** Paket und m├╝ssen dieselbe Fassung haben. Eigene Anleitung: `README-cli.md`. Einzelhilfe zu jeder Angabe (`-help upload`) und Korrekturvorschlag bei Tippfehlern.
+- **Zugangsdaten verschl├╝sselt.** Passw├Ârter und Passphrasen liegen nicht mehr im Klartext in der Profildatei, sondern verschl├╝sselt und an diesen Rechner gebunden (Windows DPAPI). Bestehende Profile werden beim ersten Start umgestellt ÔÇö vorher entsteht automatisch eine `.bak`-Sicherung. Auf einem anderen Rechner m├╝ssen die Passw├Ârter einmal neu eingetragen werden.
+- **Schnellmodus mit Pflicht-Best├ñtigung.** Vor der Schl├╝sselerzeugung erkl├ñrt das Programm, wo die Schl├╝ssel liegen und was beim L├Âschen passiert. Der Knopf **Ja, einrichten** bleibt gesperrt, bis der Haken zur Sicherung der Keys gesetzt ist.
+- **Kommandozeile: Log fortschreiben, JSON, Unterordner.** `-logappend` h├ñngt an die Logdatei an; `-json` liefert eine auswertbare Abschlusszeile f├╝r PowerShell; `-upload unter\*.*` beh├ñlt den Unterordner.
+- **Smart-Diff ÔÇö vor dem ├£berschreiben sehen, was sich ├ñndert.** Textdateien bis 2 MB Zeile f├╝r Zeile mit Zeilennummern; Bilder, ZIPs, PDFs und Programme bis 32 MB ├╝ber die Pr├╝fsumme (SHA-256). Geschrieben wird dabei nichts. Abschnitt 13.9.
+- **Nachfrage vor dem ├£berschreiben.** **├£berschreiben**, **├£berspringen**, **Erst vergleichen...** oder **Abbrechen** ÔÇö mit zwei Haken (ÔÇ×f├╝r alle weiteren in diesem Lauf" / ÔÇ×dauerhaft merken"). Abschnitt 13.10.
+- **Sofortfilter ├╝ber den Listen.** Text (`log`) oder Maske (`*.php`, `IMG_????.jpg`) mit Z├ñhler ÔÇ×x von y" ÔÇö ohne neue Serveranfrage beim Tippen. Abschnitt 2.12.
+- **Feste Profilnummern.** Jeder Eintrag hat eine Nummer (`Nr. 07` im Fenstertitel), die beim Umbenennen und Verschieben bleibt; die Kommandozeile spricht Profile nur ├╝ber diese Nummer an (`-profiles` listet sie auf).
+- **Lizenz gilt f├╝r den ganzen Rechner.** Die Bindung an einen einzelnen Windows-Benutzer ist entfallen; die Bindung an den Rechner bleibt. **Bestehende Lizenz-Schl├╝ssel bleiben g├╝ltig** ÔÇö es muss nichts neu eingetragen werden.
+
+**Behoben**
+
+- **Gro├ƒe WebDAV-Downloads hingen am Ende.** Das Programm wartet nicht mehr darauf, dass der Server die Verbindung schlie├ƒt, sondern erkennt das Ende der Antwort selbst. Vorher lief ein 297-MB-Download bei 100 % noch rund 20 Sekunden weiter und wirkte wie ÔÇ×h├ñngt" ÔÇö danach fehlten die letzten Meldungen im Protokoll und die lokale Liste blieb leer. Gemessen: 20,2 s ÔåÆ 0,1 s.
+- **WebDAV ├╝bertr├ñgt schneller und ohne Speicherlast.** Der Inhalt wird w├ñhrend des Empfangs direkt auf die Platte geschrieben ÔÇö auch bei Antworten im `chunked`-Format, die GMX und web.de immer liefern. Gemessen an 200 MB: vorher 407 MB Arbeitsspeicher und 54 s, nachher 7 MB und 1 s.
+- **Die Geschwindigkeit wird angezeigt.** W├ñhrend der ├£bertragung steht in der Statusleiste ein eigenes Feld mit **Mbit/s** (bei schmalem Fenster ausgeblendet), und jede Datei ab 2 Sekunden oder 20 MB steht mit Dauer und Rate im Protokoll; am Ende eines Laufs zus├ñtzlich eine Summenzeile.
+- **Beim Beenden wird nach offenen Verbindungen gefragt.** ├£ber das **X** im Fensterrahmen und ├╝ber **Beenden** im Men├╝: Das Programm nennt die noch verbundenen Sitzungen und bietet an, sie vorher zu trennen ÔÇö sonst belegen sie bis zum Schlie├ƒen einen der knappen Serverpl├ñtze. Der Dialog ist in allen sechs Sprachen ├╝bersetzt.
 
 ### 1.0.3 — 13.11.2026
 
