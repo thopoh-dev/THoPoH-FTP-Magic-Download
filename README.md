@@ -195,6 +195,36 @@ sondern eine Anerkennung für die Arbeit — eher ein Kaffee als eine Hürde.
 - Der Normalfall (Server mit SFTP-Subsystem) ist **unverändert**: Datei hochgeladen, zurückgeladen, SHA-256 gleich, beide Läufe ohne Fehler.
 - Der Rückfall auf `exec` konnte am Original-Server **nicht** gemessen werden (kein Zugang mehr). Er ist gegen die üblichen Pfade gebaut und meldet jeden Fehlschlag im Protokoll. Wenn es bei einem Server weiter klemmt: bitte `ftpbrowser.log` aus dem Programmordner mitschicken — dort steht dann, welcher Pfad abgelehnt wurde.
 
+### Nachgereicht am 05.12.2026 (20:00 Uhr) - das ZIP wurde ersetzt
+
+**Die Ursache der SFTP-Meldung oben war nicht der Server, sondern der Import.**
+Der Import aus WinSCP und FileZilla hat das Protokoll der Sitzung nicht
+gelesen, sondern geraten: eine SFTP-Sitzung mit Passwort wurde als
+"FTP, Port 21, Explizites FTP über TLS" importiert und konnte deshalb nicht
+verbinden.
+
+**Behoben**
+
+- **Protokoll wird gelesen statt geraten**: WinSCP `FSProtocol`/`Ftps`,
+  FileZilla `<Protocol>`. Der Port ergibt sich aus dem Protokoll (SFTP 22,
+  FTP 21), die Verschlüsselung wird mitgeschrieben, und der Importbericht
+  nennt das Protokoll in jeder Zeile - z. B.
+  `SERVER\QNAP NAS -> 192.168.0.55 (WinSCP, SFTP)`. Fehlt die Angabe in der
+  Quelle, gilt deren Vorgabe (WinSCP: SFTP, FileZilla: FTP).
+- **Import meldet den Fortschritt**: Fenster mit Balken, Prozent, Zähler,
+  Profilname und **Abbrechen**; ein Abbruch lässt die schon übernommenen
+  Profile stehen und sagt es im Bericht.
+- **Import ist rund 590-mal schneller**: die Profildatei wird mit einem
+  Zugriff geschrieben statt je Profil komplett neu. Gemessen an einer echten
+  Profildatei (169 Sektionen, 61 neue Profile): 18.784 ms -> 32 ms.
+- **Der Servermanager merkt sich seine Baumansicht**: aufgeklappte Gruppen
+  und der zuletzt gewählte Eintrag werden in `ftpbrowser.ini`
+  (`[ServerManager]`) gespeichert und beim nächsten Öffnen samt Feldern und
+  Sichtposition wiederhergestellt.
+
+**Hinweis:** Bereits importierte, falsche Einträge bleiben in der Profilliste
+stehen - den alten Block "Import aus WinSCP ..." löschen und neu importieren.
+
 ### 1.0.5 — 03.12.2026
 
 **Behoben**
