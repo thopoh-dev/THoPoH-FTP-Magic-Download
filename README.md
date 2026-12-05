@@ -4,7 +4,7 @@
 
 **[➜ THoPoH FTP-Magic 1.0.6 herunterladen — ZIP für Windows 64 Bit](https://github.com/thopoh-dev/THoPoH-FTP-Magic-Download/releases/download/v1.0.6/THoPoH_FTP-Magic_v1.0.6_win64.zip)**
 
-> **Fassung 1.0.6 - Sofort-Aktualisierung am 05.12.2026:** **Warum diese Fassung sofort kommt:** Ein Kunde konnte sich mit SFTP nicht verbinden. Die Meldung lautete „SFTP-Subsystem anfordern: Unable to complete request for channel-process-startup". Sein Server nimmt das SFTP-Subsystem nicht an — WinSCP arbeitet auf solchen Servern automatisch per **SCP** und fällt dort still zurück, deshalb fiel es dort nicht auf. Anmeldung und Verschlüsselung waren in Ordnung; es scheiterte allein am Start des SFTP-Servers.
+> **Fassung 1.0.6 — 05.12.2026:** Ein Kunde konnte sich mit SFTP nicht verbinden. Die Meldung lautete „SFTP-Subsystem anfordern: Unable to complete request for channel-process-startup". Sein Server nimmt das SFTP-Subsystem nicht an — WinSCP arbeitet auf solchen Servern automatisch per **SCP** und fällt dort still zurück, deshalb fiel es dort nicht auf. Anmeldung und Verschlüsselung waren in Ordnung; es scheiterte allein am Start des SFTP-Servers.
 
 
 Ein professioneller Zwei-Panel-Dateimanager! Endlich "WEB.DE, GMX, S3, SFTP und FTP
